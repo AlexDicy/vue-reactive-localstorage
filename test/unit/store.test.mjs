@@ -30,7 +30,7 @@ test("initialize writes the defaults when localStorage is empty", () => {
 test("initialize keeps stored values and fills in missing nested defaults", () => {
     window.localStorage.setItem("vrs_", JSON.stringify({
         lang: "it",
-        user: { name: "lorenzo" }
+        user: { name: "alice" }
     }));
 
     store._initialize({
@@ -43,7 +43,7 @@ test("initialize keeps stored values and fills in missing nested defaults", () =
     assert.deepEqual(store.getRaw(), {
         lang: "it",
         count: 1,
-        user: { name: "lorenzo", age: 10 },
+        user: { name: "alice", age: 10 },
         tags: ["a", "b"]
     });
 });
