@@ -4,7 +4,7 @@
   "description": "Reactive layer used to interact with localStorage for Vue 2",
   "main": "dist/index.js",
   "scripts": {
-    "test": "test",
+    "test": "node --test \"test/unit/*.test.mjs\"",
     "build": "npm run lint && webpack --config webpack.config.js",
     "lint": "eslint src *.config.js"
   },
