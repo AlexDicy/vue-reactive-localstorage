@@ -56,3 +56,11 @@ new Vue({
     }
 })
 ```
+
+### Running the tests
+
+Unit tests use Node's built-in test runner (Node 22 or newer), so no extra install is needed:
+
+```sh
+npm test
+```
