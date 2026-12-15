@@ -1,6 +1,6 @@
 {
   "name": "vue-reactive-localstorage",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Reactive layer used to interact with localStorage for Vue 2",
   "main": "dist/index.js",
   "scripts": {
