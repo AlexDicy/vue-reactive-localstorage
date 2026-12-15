@@ -1,23 +1,28 @@
-const { resolve, join } = require('path')
+const { resolve, join } = require("path");
 
 module.exports = {
-  entry: './src/index.js',
-  output: {
-    filename: 'index.js',
-    path: resolve(__dirname, 'dist'),
-    libraryTarget: 'umd'
-  },
-  externals: {
-    store: 'store'
-  },
-  module: {
-    rules: [{
-      test: /.js$/,
-      loaders: 'buble-loader',
-      include: join(__dirname, 'src'),
-      query: {
-        objectAssign: 'Object.assign'
-      }
-    }]
-  }
-}
+    mode: "none",
+    entry: "./src/index.js",
+    target: ["web", "es5"],
+    output: {
+        filename: "index.js",
+        path: resolve(__dirname, "dist"),
+        library: {
+            type: "umd"
+        },
+        globalObject: "this"
+    },
+    externals: {
+        store: "store"
+    },
+    module: {
+        rules: [{
+            test: /\.js$/,
+            loader: "buble-loader",
+            include: join(__dirname, "src"),
+            options: {
+                objectAssign: "Object.assign"
+            }
+        }]
+    }
+};

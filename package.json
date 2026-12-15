@@ -6,7 +6,7 @@
   "scripts": {
     "test": "test",
     "build": "npm run lint && webpack --config webpack.config.js",
-    "lint": "eslint src/*.js"
+    "lint": "eslint src *.config.js"
   },
   "files": [
     "dist",
@@ -33,12 +33,11 @@
   },
   "homepage": "https://github.com/AlexDicy/vue-reactive-localstorage",
   "devDependencies": {
-    "buble": "^0.15.2",
-    "buble-loader": "^0.4.1",
-    "eslint": "^6.6.0",
-    "eslint-config-standard": "^7.0.0",
-    "eslint-plugin-promise": "^3.5.0",
-    "eslint-plugin-standard": "^2.0.1",
-    "webpack": "^2.2.1"
+    "buble": "^0.20.0",
+    "buble-loader": "^0.5.1",
+    "eslint": "^10.17.0",
+    "neostandard": "^0.14.2",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3"
   }
 }
