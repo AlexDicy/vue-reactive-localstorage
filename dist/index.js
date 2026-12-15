@@ -8,80 +8,27 @@
 		for(var i in a) (typeof exports === 'object' ? exports : root)[i] = a[i];
 	}
 })(this, function() {
-return /******/ (function(modules) { // webpackBootstrap
-/******/ 	// The module cache
-/******/ 	var installedModules = {};
-/******/
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/
-/******/ 		// Check if module is in cache
-/******/ 		if(installedModules[moduleId]) {
-/******/ 			return installedModules[moduleId].exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = installedModules[moduleId] = {
-/******/ 			i: moduleId,
-/******/ 			l: false,
-/******/ 			exports: {}
-/******/ 		};
-/******/
-/******/ 		// Execute the module function
-/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
-/******/
-/******/ 		// Flag the module as loaded
-/******/ 		module.l = true;
-/******/
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/
-/******/
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = modules;
-/******/
-/******/ 	// expose the module cache
-/******/ 	__webpack_require__.c = installedModules;
-/******/
-/******/ 	// identity function for calling harmony imports with the correct context
-/******/ 	__webpack_require__.i = function(value) { return value; };
-/******/
-/******/ 	// define getter function for harmony exports
-/******/ 	__webpack_require__.d = function(exports, name, getter) {
-/******/ 		if(!__webpack_require__.o(exports, name)) {
-/******/ 			Object.defineProperty(exports, name, {
-/******/ 				configurable: false,
-/******/ 				enumerable: true,
-/******/ 				get: getter
-/******/ 			});
-/******/ 		}
-/******/ 	};
-/******/
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = function(module) {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			function getDefault() { return module['default']; } :
-/******/ 			function getModuleExports() { return module; };
-/******/ 		__webpack_require__.d(getter, 'a', getter);
-/******/ 		return getter;
-/******/ 	};
-/******/
-/******/ 	// Object.prototype.hasOwnProperty.call
-/******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
-/******/
-/******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "";
-/******/
-/******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 0);
-/******/ })
+return /******/ (function() { // webpackBootstrap
+/******/ 	// runtime can't be in strict mode because 'output.globalObject' reads 'this'.
+/******/ 	// The require scope
+/******/ 	var __webpack_require__ = {};
+/******/ 	
 /************************************************************************/
-/******/ ([
-/* 0 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = function(exports) {
+/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 		}
+/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 	};
+/******/ 	
+/************************************************************************/
+var __webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
+!function() {
 "use strict";
-Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
+__webpack_require__.r(__webpack_exports__);
 var keyBase = "vrs_";
 
 var store = {
@@ -96,14 +43,12 @@ var store = {
         }
     },
     _objectDefaults: function _objectDefaults(defaults, storage) {
-        var this$1 = this;
-
         for (var key in defaults) {
             if (typeof defaults[key] === "object" && typeof storage[key] === "object" && defaults[key] !== null && storage[key] !== null) {
                 if (!Array.isArray(defaults[key])) {
-                    this$1._objectDefaults(defaults[key], storage[key]);
+                    this._objectDefaults(defaults[key], storage[key]);
                 }
-            } else if (!storage.hasOwnProperty(key) && typeof defaults[key] !== typeof storage[key]) {
+            } else if (!Object.prototype.hasOwnProperty.call(storage, key) && typeof defaults[key] !== typeof storage[key]) {
                 storage[key] = defaults[key];
             }
         }
@@ -148,12 +93,10 @@ var store = {
         return value;
     },
     getAll: function getAll() {
-        var this$1 = this;
-
         var items = [];
         var keys = this.getKeys();
         for (var i = 0; i < keys.length; i++) {
-            items[keys[i]] = this$1.get(keys[i]);
+            items[keys[i]] = this.get(keys[i]);
         }
         return items;
     },
@@ -161,12 +104,10 @@ var store = {
         return this.deserialize(window.localStorage.getItem(keyBase));
     },
     clear: function clear() {
-        var this$1 = this;
-
         this.set(keyBase, "[]");
         var keys = this.getKeys();
         for (var i = 0; i < keys.length; i++) {
-            this$1.remove(keyBase + keys[i]);
+            this.remove(keyBase + keys[i]);
         }
     },
     serialize: function (object) {
@@ -209,7 +150,8 @@ var ReactiveStorage = {
 
 /* harmony default export */ __webpack_exports__["default"] = (ReactiveStorage);
 
-
-/***/ })
-/******/ ]);
+}();
+/******/ 	return __webpack_exports__;
+/******/ })()
+;
 });
